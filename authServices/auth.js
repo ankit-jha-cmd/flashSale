@@ -6,7 +6,13 @@ function setUser(user){
     id: user._id,
     email: user.email
   };
-  return jwt.sign(payload, secretKey);
+  return jwt.sign(payload, secretKey, {
+    expiresIn: "30m"
+  });
 }
 
-module.exports = {setUser};
+function getUser(token){
+  return jwt.verify(token, secretKey);
+}
+
+module.exports = {setUser, getUser};

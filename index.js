@@ -5,12 +5,13 @@ const path = require("path");
 const userRoute = require("./routes/user");
 const staticRoute = require("./routes/staticRoute");
 const cookieParser = require("cookie-parser");
+const auth  = require("./middlewares/auth");
 
 
 const app= express();
 
 //connecting to mongodb
-const connectToMongoDb = require("./connection");
+const connectToMongoDb = require("./connection"); 
 connectToMongoDb(process.env.MONGOURL);
 
 
